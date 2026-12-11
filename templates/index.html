@@ -17,13 +17,15 @@
       <script>
         function getBotResponse() {
           var rawText = $("#textInput").val();
-          var userHtml = '<p class="userText"><span>' + rawText + '</span></p>';
+          var userBubble = $("<p>").addClass("userText");
+          $("<span>").text(rawText).appendTo(userBubble);
           $("#textInput").val("");
-          $("#chatbox").append(userHtml);
+          $("#chatbox").append(userBubble);
           document.getElementById('userInput').scrollIntoView({block: 'start', behavior: 'smooth'});
           $.get("/get", { msg: rawText }).done(function(data) {
-            var botHtml = '<p class="botText"><span>' + data + '</span></p>';
-            $("#chatbox").append(botHtml);
+            var botBubble = $("<p>").addClass("botText");
+            $("<span>").text(data).appendTo(botBubble);
+            $("#chatbox").append(botBubble);
             document.getElementById('userInput').scrollIntoView({block: 'start', behavior: 'smooth'});
           });
         }
